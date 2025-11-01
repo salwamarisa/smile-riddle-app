@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smile Booster Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    transition: 0.3s;
+    background: #ffe8f3;
+  }
+  #container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+  }
+  button {
+    margin: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+  #options button {
+    background: #ffb6d9;
+  }
+  #options button:hover {
+    background: #ff8fc5;
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <h2>✨ Smile Booster ✨</h2>
+  <p id="question">Loading...</p>
+  <div id="options"></div>
+  <p id="message"></p>
+  <button onclick="newGame()">Next Question</button>
+</div>
+<script>
+const riddles = [
+  {q:"What always goes up but never comes down?",o:["Age","Money","Drama"],a:"Age"},
+  {q:"Why did the chicken cross the road?",o:["To buy noodles","For healing","To get to the other side"],a:"To get to the other side"},
+  {q:"What's the difference between you and WiFi?",o:["You're slower","WiFi has a password","WiFi connects, you connect to my heart"],a:"WiFi connects, you connect to my heart"}
+];
+function newGame(){
+  const r = riddles[Math.floor(Math.random()*riddles.length)];
+  document.getElementById("question").innerText = r.q;
+  const opt = document.getElementById("options");
+  opt.innerHTML = "";
+  r.o.forEach(x=>{
+    const btn=document.createElement("button");
+    btn.innerText=x;
+    btn.onclick=()=>{
+      document.getElementById("message").innerText = x===r.a?"✅ Correct! Smile 😆":"❌ Wrong hehe";
+    };
+    opt.appendChild(btn);
+  });
+  document.getElementById("message").innerText="";
+}
+newGame();
+</script>
+</body>
+</html>
+
+
